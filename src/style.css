@@ -274,6 +274,11 @@ body {
 }
 
 
+/* Kugel's screens sit on a beige backdrop; fade them a bit more so its lanes recede like the others */
+.screenshot-group[data-app="3"] .ss {
+  opacity: 0.6;
+}
+
 /* ── Mobile: two vertical screenshot lanes above tree (shown on app-icon tap) ── */
 @media (max-width: 768px) {
   body {
@@ -380,18 +385,28 @@ body {
   border-radius: 18%;
 }
 
-/* Triangle layout within canopy: apex (top), left base, right base */
+/* Two rows within canopy, following its outline: Hibi and Kugel on top, Marble and Zettel wider below */
 .app-icon[data-index="0"] {
   top: 22%;
-  left: 50%;
+  left: 36%;
+}
+.app-icon[data-index="3"] {
+  top: 22%;
+  left: 64%;
 }
 .app-icon[data-index="1"] {
-  top: 35%;
-  left: 30%;
+  top: 36%;
+  left: 28%;
 }
 .app-icon[data-index="2"] {
-  top: 35%;
-  left: 70%;
+  top: 36%;
+  left: 72%;
+}
+
+/* The selected app sits above its neighbours, so its tooltip is never covered */
+.app-icon.highlighted,
+.app-icon.is-touch-open {
+  z-index: 6;
 }
 
 /* Highlighted state — scale + rotation driven by --focus-intensity (set by JS on scroll) */
@@ -411,6 +426,8 @@ body {
   left: 50%;
   bottom: calc(100% + 0.65rem);
   transform: translate3d(-50%, 6px, 0);
+  /* Size to the text, so a subtitle wraps only when it hits max-width */
+  width: max-content;
   min-width: 10rem;
   max-width: min(16rem, 70vw);
   padding: 0.65rem 0.85rem 0.7rem;
@@ -461,6 +478,32 @@ body {
     pointer-events: auto;
     transform: translate3d(-50%, calc((1 - var(--focus-intensity, 0)) * 6px), 0);
   }
+}
+
+/* Bottom row (Marble, Zettel): tooltip below, so it never covers the top row */
+.app-icon[data-index="1"] .app-tooltip,
+.app-icon[data-index="2"] .app-tooltip {
+  bottom: auto;
+  top: calc(100% + 0.65rem);
+  transform: translate3d(-50%, -6px, 0);
+}
+
+.app-icon[data-index="1"] .app-tooltip::after,
+.app-icon[data-index="2"] .app-tooltip::after {
+  top: auto;
+  bottom: 100%;
+  border-top-color: transparent;
+  border-bottom-color: rgba(255, 255, 252, 0.92);
+  filter: drop-shadow(0 -1px 1px rgba(26, 26, 26, 0.04));
+}
+
+.app-icon[data-index="1"]:hover .app-tooltip,
+.app-icon[data-index="1"].highlighted .app-tooltip,
+.app-icon[data-index="1"].is-touch-open .app-tooltip,
+.app-icon[data-index="2"]:hover .app-tooltip,
+.app-icon[data-index="2"].highlighted .app-tooltip,
+.app-icon[data-index="2"].is-touch-open .app-tooltip {
+  transform: translate3d(-50%, calc((1 - var(--focus-intensity, 0)) * -6px), 0);
 }
 
 a.app-tooltip__name {
@@ -730,32 +773,6 @@ a.app-tooltip__name::after {
   .app-tooltip {
     min-width: 8.5rem;
     padding: 0.55rem 0.7rem 0.6rem;
-  }
-
-  /* Bottom icons: tooltip below instead of above */
-  .app-icon[data-index="1"] .app-tooltip,
-  .app-icon[data-index="2"] .app-tooltip {
-    bottom: auto;
-    top: calc(100% + 0.65rem);
-    transform: translate3d(-50%, -6px, 0);
-  }
-
-  .app-icon[data-index="1"] .app-tooltip::after,
-  .app-icon[data-index="2"] .app-tooltip::after {
-    top: auto;
-    bottom: 100%;
-    border-top-color: transparent;
-    border-bottom-color: rgba(255, 255, 252, 0.92);
-    filter: drop-shadow(0 -1px 1px rgba(26, 26, 26, 0.04));
-  }
-
-  .app-icon[data-index="1"]:hover .app-tooltip,
-  .app-icon[data-index="1"].highlighted .app-tooltip,
-  .app-icon[data-index="1"].is-touch-open .app-tooltip,
-  .app-icon[data-index="2"]:hover .app-tooltip,
-  .app-icon[data-index="2"].highlighted .app-tooltip,
-  .app-icon[data-index="2"].is-touch-open .app-tooltip {
-    transform: translate3d(-50%, calc((1 - var(--focus-intensity, 0)) * -6px), 0);
   }
 }
 
