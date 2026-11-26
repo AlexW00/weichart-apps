@@ -357,10 +357,9 @@ function animateScroll(target: number, duration: number) {
 // be completed"), so hand the link to Safari and explain the manual way out if that's
 // blocked too.
 const ua = navigator.userAgent;
-// Known in-app browsers, plus any iOS web view that lacks Safari's own "Safari/" token.
-const inAppBrowser =
-	/musical_ly|BytedanceWebview|TikTok|trill|Instagram|FBAN|FBAV/i.test(ua) ||
-	(/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua));
+// Only in-app browsers known to block the App Store. Others, like X's, open App Store
+// links fine, so they get plain links and no hint.
+const inAppBrowser = /musical_ly|BytedanceWebview|TikTok|trill|Instagram|FBAN|FBAV/i.test(ua);
 const inAppHint = document.getElementById("in-app-hint")!;
 if (inAppBrowser) inAppHint.hidden = false;
 
