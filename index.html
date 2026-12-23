@@ -78,18 +78,18 @@
 				<div class="screenshot-group" data-app="0">
 					<div class="ss-lane ss-lane--left">
 						<div class="ss-lane__strip">
-							<img class="ss" src="/screenshots/hibi/1.png" alt="" />
-							<img class="ss" src="/screenshots/hibi/2.png" alt="" />
-							<img class="ss" src="/screenshots/hibi/1.png" alt="" />
-							<img class="ss" src="/screenshots/hibi/2.png" alt="" />
+							<img class="ss" src="/screenshots/scrapbook/1.webp" alt="" />
+							<img class="ss" src="/screenshots/scrapbook/2.webp" alt="" />
+							<img class="ss" src="/screenshots/scrapbook/1.webp" alt="" />
+							<img class="ss" src="/screenshots/scrapbook/2.webp" alt="" />
 						</div>
 					</div>
 					<div class="ss-lane ss-lane--right">
 						<div class="ss-lane__strip ss-lane__strip--reverse">
-							<img class="ss" src="/screenshots/hibi/3.png" alt="" />
-							<img class="ss" src="/screenshots/hibi/4.png" alt="" />
-							<img class="ss" src="/screenshots/hibi/3.png" alt="" />
-							<img class="ss" src="/screenshots/hibi/4.png" alt="" />
+							<img class="ss" src="/screenshots/scrapbook/3.webp" alt="" />
+							<img class="ss" src="/screenshots/scrapbook/4.webp" alt="" />
+							<img class="ss" src="/screenshots/scrapbook/3.webp" alt="" />
+							<img class="ss" src="/screenshots/scrapbook/4.webp" alt="" />
 						</div>
 					</div>
 				</div>
@@ -97,6 +97,25 @@
 				<div class="screenshot-group" data-app="1">
 					<div class="ss-lane ss-lane--left">
 						<div class="ss-lane__strip">
+							<img class="ss" src="/screenshots/hibi/1.png" alt="" />
+							<img class="ss" src="/screenshots/hibi/2.png" alt="" />
+							<img class="ss" src="/screenshots/hibi/1.png" alt="" />
+							<img class="ss" src="/screenshots/hibi/2.png" alt="" />
+						</div>
+					</div>
+					<div class="ss-lane ss-lane--right">
+						<div class="ss-lane__strip ss-lane__strip--reverse">
+							<img class="ss" src="/screenshots/hibi/3.png" alt="" />
+							<img class="ss" src="/screenshots/hibi/4.png" alt="" />
+							<img class="ss" src="/screenshots/hibi/3.png" alt="" />
+							<img class="ss" src="/screenshots/hibi/4.png" alt="" />
+						</div>
+					</div>
+				</div>
+
+				<div class="screenshot-group" data-app="2">
+					<div class="ss-lane ss-lane--left">
+						<div class="ss-lane__strip">
 							<img class="ss" src="/screenshots/marble/1.png" alt="" />
 							<img class="ss" src="/screenshots/marble/2.png" alt="" />
 							<img class="ss" src="/screenshots/marble/1.png" alt="" />
@@ -113,7 +132,7 @@
 					</div>
 				</div>
 
-				<div class="screenshot-group" data-app="2">
+				<div class="screenshot-group" data-app="3">
 					<div class="ss-lane ss-lane--left">
 						<div class="ss-lane__strip">
 							<img class="ss" src="/screenshots/zettel/1.png" alt="" />
@@ -132,7 +151,7 @@
 					</div>
 				</div>
 
-				<div class="screenshot-group" data-app="3">
+				<div class="screenshot-group" data-app="4">
 					<div class="ss-lane ss-lane--left">
 						<div class="ss-lane__strip">
 							<img class="ss" src="/screenshots/kugel/1.png" alt="" />
@@ -156,17 +175,31 @@
 			<div id="tree-container">
 				<img id="tree" src="/tree-v2.png" alt="A tree made of code" />
 
-				<!-- App icons (two rows: Hibi and Kugel on top, Marble and Zettel below) -->
-				<div class="app-icon" data-index="0" data-name="Hibi" data-subtitle="Paper-like Calendar" data-url="https://apps.apple.com/app/id6762520622" tabindex="0">
-					<img src="/hibi-icon.png" alt="Hibi" />
+				<!-- App icons (two rows: the Hibi apps on top, Marble, Zettel and Kugel below) -->
+				<div
+					class="app-icon"
+					data-index="0"
+					data-name="Hibi Scrapbook"
+					data-subtitle="Your Diary in a Ring Binder"
+					data-url="https://apps.apple.com/app/id6847101091"
+					tabindex="0"
+				>
+					<img src="/scrapbook-icon.webp" alt="Hibi Scrapbook" />
 					<div class="app-tooltip" role="tooltip">
-						<a class="app-tooltip__name" href="https://apps.apple.com/app/id6762520622" target="_blank" rel="noopener">Hibi</a>
+						<a class="app-tooltip__name" href="https://apps.apple.com/app/id6847101091" target="_blank" rel="noopener">Hibi Scrapbook</a>
+						<span class="app-tooltip__subtitle">Your Diary in a Ring Binder</span>
+					</div>
+				</div>
+				<div class="app-icon" data-index="1" data-name="Hibi Calendar" data-subtitle="Paper-like Calendar" data-url="https://apps.apple.com/app/id6762520622" tabindex="0">
+					<img src="/hibi-icon.png" alt="Hibi Calendar" />
+					<div class="app-tooltip" role="tooltip">
+						<a class="app-tooltip__name" href="https://apps.apple.com/app/id6762520622" target="_blank" rel="noopener">Hibi Calendar</a>
 						<span class="app-tooltip__subtitle">Paper-like Calendar</span>
 					</div>
 				</div>
 				<div
 					class="app-icon"
-					data-index="1"
+					data-index="2"
 					data-name="Marble"
 					data-subtitle="Budget Jars &amp; Savings Goals"
 					data-url="https://apps.apple.com/app/id6826542387"
@@ -180,7 +213,7 @@
 				</div>
 				<div
 					class="app-icon"
-					data-index="2"
+					data-index="3"
 					data-name="Zettel"
 					data-subtitle="Minimalist Quick Notes"
 					data-url="https://apps.apple.com/de/app/zettel-quick-notes/id6748525244"
@@ -194,7 +227,7 @@
 				</div>
 				<div
 					class="app-icon"
-					data-index="3"
+					data-index="4"
 					data-name="Kugel"
 					data-subtitle="Your Photos as Snow Globes"
 					data-url="https://apps.apple.com/app/kugel-snow-globes/id6837043575"

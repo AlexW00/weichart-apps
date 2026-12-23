@@ -761,7 +761,7 @@ function revealScene() {
 	});
 }
 
-// Bio links (?c=tiktok, ?c=x): open already scrolled to the grown tree with Hibi selected,
+// Bio links (?c=tiktok, ?c=x): open already scrolled to the grown tree with Hibi Scrapbook selected,
 // so the download is one tap away. Jump, never animate; index.html hid the scene for this.
 // The stylesheet can still be pending here (page not yet 200vh), so wait for it per frame.
 const sceneEl = document.getElementById("scene")!;

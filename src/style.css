@@ -275,7 +275,7 @@ body {
 
 
 /* Kugel's screens sit on a beige backdrop; fade them a bit more so its lanes recede like the others */
-.screenshot-group[data-app="3"] .ss {
+.screenshot-group[data-app="4"] .ss {
   opacity: 0.6;
 }
 
@@ -385,22 +385,26 @@ body {
   border-radius: 18%;
 }
 
-/* Two rows within canopy, following its outline: Hibi and Kugel on top, Marble and Zettel wider below */
+/* Two rows within canopy: the two Hibi apps on top, Marble, Zettel and Kugel wider below */
 .app-icon[data-index="0"] {
-  top: 22%;
-  left: 36%;
-}
-.app-icon[data-index="3"] {
-  top: 22%;
-  left: 64%;
+  top: 21%;
+  left: 38%;
 }
 .app-icon[data-index="1"] {
-  top: 36%;
-  left: 28%;
+  top: 21%;
+  left: 62%;
 }
 .app-icon[data-index="2"] {
   top: 36%;
-  left: 72%;
+  left: 26%;
+}
+.app-icon[data-index="3"] {
+  top: 36%;
+  left: 50%;
+}
+.app-icon[data-index="4"] {
+  top: 36%;
+  left: 74%;
 }
 
 /* The selected app sits above its neighbours, so its tooltip is never covered */
@@ -480,16 +484,18 @@ body {
   }
 }
 
-/* Bottom row (Marble, Zettel): tooltip below, so it never covers the top row */
-.app-icon[data-index="1"] .app-tooltip,
-.app-icon[data-index="2"] .app-tooltip {
+/* Bottom row (Marble, Zettel, Kugel): tooltip below, so it never covers the top row */
+.app-icon[data-index="2"] .app-tooltip,
+.app-icon[data-index="3"] .app-tooltip,
+.app-icon[data-index="4"] .app-tooltip {
   bottom: auto;
   top: calc(100% + 0.65rem);
   transform: translate3d(-50%, -6px, 0);
 }
 
-.app-icon[data-index="1"] .app-tooltip::after,
-.app-icon[data-index="2"] .app-tooltip::after {
+.app-icon[data-index="2"] .app-tooltip::after,
+.app-icon[data-index="3"] .app-tooltip::after,
+.app-icon[data-index="4"] .app-tooltip::after {
   top: auto;
   bottom: 100%;
   border-top-color: transparent;
@@ -497,12 +503,15 @@ body {
   filter: drop-shadow(0 -1px 1px rgba(26, 26, 26, 0.04));
 }
 
-.app-icon[data-index="1"]:hover .app-tooltip,
-.app-icon[data-index="1"].highlighted .app-tooltip,
-.app-icon[data-index="1"].is-touch-open .app-tooltip,
 .app-icon[data-index="2"]:hover .app-tooltip,
 .app-icon[data-index="2"].highlighted .app-tooltip,
-.app-icon[data-index="2"].is-touch-open .app-tooltip {
+.app-icon[data-index="2"].is-touch-open .app-tooltip,
+.app-icon[data-index="3"]:hover .app-tooltip,
+.app-icon[data-index="3"].highlighted .app-tooltip,
+.app-icon[data-index="3"].is-touch-open .app-tooltip,
+.app-icon[data-index="4"]:hover .app-tooltip,
+.app-icon[data-index="4"].highlighted .app-tooltip,
+.app-icon[data-index="4"].is-touch-open .app-tooltip {
   transform: translate3d(-50%, calc((1 - var(--focus-intensity, 0)) * -6px), 0);
 }
 
