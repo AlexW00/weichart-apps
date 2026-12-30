@@ -755,6 +755,7 @@ a.app-tooltip__name::after {
   #title h1 {
     font-size: min(12rem, max(2.4rem, min(16vw, calc((100vw - 1.5rem) / 5.2))));
     max-width: 100%;
+    white-space: nowrap;
   }
 
   #title .subtitle {
