@@ -548,17 +548,6 @@ a.app-tooltip__name::after {
   display: none;
 }
 
-/* TikTok landing (?c=tiktok): hidden + no transitions until main.ts has jumped to the tree */
-.land-on-tree #scene {
-  opacity: 0;
-}
-
-.land-on-tree *,
-.land-on-tree *::before,
-.land-on-tree *::after {
-  transition: none !important;
-}
-
 .app-tooltip__subtitle {
   display: block;
   margin-top: 0.2em;

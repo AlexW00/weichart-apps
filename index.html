@@ -30,19 +30,21 @@
 		<meta name="twitter:title" content="Alex Weichart: Apps for Humans" />
 		<meta name="twitter:description" content="Thoughtfully crafted iOS apps by Weichart." />
 		<meta name="twitter:image" content="https://apps.weichart.de/android-chrome-512x512.png" />
+		<!-- Visitors from TikTok, Instagram and X get the new apps page. Inside TikTok and Instagram that is
+		     only the iPhone and iPad apps. X also gets the Mac apps. The campaign goes along for App Store Connect. -->
+		<script>
+			(function () {
+				var c = (new URLSearchParams(location.search).get("c") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+				var ua = navigator.userAgent;
+				var from = /musical_ly|BytedanceWebview|TikTok|trill/i.test(ua) ? "tiktok"
+					: /Instagram|FBAN|FBAV/i.test(ua) ? "instagram"
+					: /Twitter/i.test(ua) || /^https:\/\/(t\.co|x\.com|twitter\.com)\//.test(document.referrer) ? "x" : "";
+				if (!from && ["tiktok", "instagram", "x"].indexOf(c) !== -1) from = c;
+				if (from) location.replace("https://alex.weichart.de/apps.html?" + (from === "x" ? "" : "mobile&") + "c=" + (c || from));
+			})();
+		</script>
 		<!-- Ackee Analytics -->
 		<script async src="https://ackee.weichart.de/tracker.js" data-ackee-server="https://ackee.weichart.de" data-ackee-domain-id="575243a2-811d-4ca2-9aa7-52e2bbc0cb1c"></script>
-		<!-- Bio links (?c=tiktok, ?c=x) land on the grown tree: hide the scene and freeze transitions
-		     until main.ts has jumped there, so nothing visibly moves. Timeout is a failsafe if it never runs.
-		     Keep this list in sync with LAND_ON_TREE_CAMPAIGNS in main.ts. -->
-		<script>
-			if (["tiktok", "x"].indexOf((new URLSearchParams(location.search).get("c") || "").toLowerCase()) !== -1) {
-				document.documentElement.classList.add("land-on-tree");
-				setTimeout(function () {
-					document.documentElement.classList.remove("land-on-tree");
-				}, 3000);
-			}
-		</script>
 	</head>
 	<body>
 		<div id="scene">
