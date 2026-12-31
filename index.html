@@ -6,7 +6,7 @@
 		<title>Alex Weichart: Apps for Humans</title>
 		<meta name="description" content="Apps for Humans — thoughtfully crafted iOS apps by Weichart." />
 		<meta name="theme-color" content="#FEFEF4" />
-		<link rel="canonical" href="https://apps.weichart.de/" />
+		<link rel="canonical" href="https://alex.weichart.de/apps.html" />
 		<meta name="google-site-verification" content="LR0olJT_LPMnzWqqPAk5mmN853nXIzJiQmYou_VoF1o" />
 
 		<!-- Favicons -->
@@ -30,19 +30,28 @@
 		<meta name="twitter:title" content="Alex Weichart: Apps for Humans" />
 		<meta name="twitter:description" content="Thoughtfully crafted iOS apps by Weichart." />
 		<meta name="twitter:image" content="https://apps.weichart.de/android-chrome-512x512.png" />
-		<!-- Visitors from TikTok, Instagram and X get the new apps page. Inside TikTok and Instagram that is
-		     only the iPhone and iPad apps. X also gets the Mac apps. The campaign goes along for App Store Connect. -->
+		<!-- Everyone goes to the new apps page. Visitors from TikTok and Instagram get only the iPhone and iPad apps there.
+		     The campaign goes along for App Store Connect. Only /newsletter stays here, as the new site has no sign-up.
+		     404.html turns /about into /?p=/about. -->
 		<script>
 			(function () {
-				var c = (new URLSearchParams(location.search).get("c") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+				var q = new URLSearchParams(location.search);
+				var path = (q.get("p") || location.pathname).replace(/\/+$/, "");
+				if (path === "/newsletter") return;
+				if (path === "/about") return location.replace("https://alex.weichart.de/about.html");
+				var c = (q.get("c") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
 				var ua = navigator.userAgent;
 				var from = /musical_ly|BytedanceWebview|TikTok|trill/i.test(ua) ? "tiktok"
 					: /Instagram|FBAN|FBAV/i.test(ua) ? "instagram"
 					: /Twitter/i.test(ua) || /^https:\/\/(t\.co|x\.com|twitter\.com)\//.test(document.referrer) ? "x" : "";
 				if (!from && ["tiktok", "instagram", "x"].indexOf(c) !== -1) from = c;
-				if (from) location.replace("https://alex.weichart.de/apps.html?" + (from === "x" ? "" : "mobile&") + "c=" + (c || from));
+				var mobile = from === "tiktok" || from === "instagram" ? "mobile" : "";
+				var campaign = c || from ? "c=" + (c || from) : "";
+				var query = [mobile, campaign].filter(Boolean).join("&");
+				location.replace("https://alex.weichart.de/apps.html" + (query ? "?" + query : ""));
 			})();
 		</script>
+		<noscript><meta http-equiv="refresh" content="0; url=https://alex.weichart.de/apps.html" /></noscript>
 		<!-- Ackee Analytics -->
 		<script async src="https://ackee.weichart.de/tracker.js" data-ackee-server="https://ackee.weichart.de" data-ackee-domain-id="575243a2-811d-4ca2-9aa7-52e2bbc0cb1c"></script>
 	</head>
